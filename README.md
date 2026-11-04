@@ -2,7 +2,7 @@
 
 Four casino games for [Even Realities G2 smart glasses](https://www.evenrealities.com) — you vs the house.
 
-> **Status:** v0.0.1 — scaffold only. Builds in Phase D, after [Card Pack](https://github.com/tntpsu/CardPack) ships and proves the [shared platform](https://github.com/tntpsu/even-card-platform) contract. **Not yet playable.**
+> **Status:** v0.0.2 (2026-11-03) — scaffold on SDK 0.0.16 / simulator 0.9.5 / CLI 0.2.0 (skips the 0.0.14 / 0.0.15 timer re-fire bug; `tests/sdk-floor.test.ts` guards the pin; `npm run pack` stamps the Even app 2.2.10 floor). Not yet on the hub. Still scaffold only. Builds in Phase D, after [Card Pack](https://github.com/tntpsu/CardPack) ships and proves the [shared platform](https://github.com/tntpsu/even-card-platform) contract. **Not yet playable.**
 
 ## Games (v1.0 planned)
 
