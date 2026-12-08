@@ -2,7 +2,17 @@
 
 Four casino games for [Even Realities G2 smart glasses](https://www.evenrealities.com) — you vs the house.
 
-> **Status:** v0.0.2 (2026-11-03) — scaffold on SDK 0.0.16 / simulator 0.9.5 / CLI 0.2.0 (skips the 0.0.14 / 0.0.15 timer re-fire bug; `tests/sdk-floor.test.ts` guards the pin; `npm run pack` stamps the Even app 2.2.10 floor). Not yet on the hub. Still scaffold only. Builds in Phase D, after [Card Pack](https://github.com/tntpsu/CardPack) ships and proves the [shared platform](https://github.com/tntpsu/even-card-platform) contract. **Not yet playable.**
+> **Status:** v0.0.3, parked scaffold. SDK 0.0.16. Not playable or published.
+
+## Scope and Roadmap
+
+Play against the house with imaginary points only, on G2/R1. First milestone:
+one complete Blackjack round with the shared launcher, deterministic rules
+tests, a simulator flow and a G2/R1 input pass. Video Poker, Three Card
+Poker and Roulette follow only once the first game feels good on device.
+
+The simulator smoke only verifies the scaffold opens on the glasses surface.
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Games (v1.0 planned)
 
@@ -13,7 +23,7 @@ Four casino games for [Even Realities G2 smart glasses](https://www.evenrealitie
 
 ## Sibling product
 
-[**Card Pack**](https://github.com/tntpsu/CardPack) — classic card games (Hearts, Spades, Euchre, Solitaire, Crazy Eights, Cribbage, Gin Rummy) using the same shared platform. Both packs feel like one product family by design — see [`even-card-platform/STYLE.md`](https://github.com/tntpsu/even-card-platform/blob/master/STYLE.md).
+[**Card Pack**](https://github.com/tntpsu/CardPack) shares the platform and has eight playable games. See the [shared style guide](https://github.com/tntpsu/even-card-platform/blob/master/STYLE.md).
 
 ## Architecture
 
