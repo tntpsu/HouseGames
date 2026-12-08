@@ -5,6 +5,7 @@
 // (com.philtullai.housegames) and verifies the platform import path works.
 
 import type { Game } from 'even-card-platform'
+import { CreateStartUpPageContainer, OsEventTypeList, TextContainerProperty, waitForEvenAppBridge } from '@evenrealities/even_hub_sdk'
 
 declare const __APP_VERSION__: string
 
@@ -20,3 +21,23 @@ root.innerHTML = `
 `
 
 void ({} as Game | undefined)
+
+void (async () => {
+  const bridge = await waitForEvenAppBridge()
+  const result = await bridge.createStartUpPageContainer(new CreateStartUpPageContainer({
+    containerTotalNum: 1,
+    textObject: [new TextContainerProperty({
+      containerID: 1, containerName: 'scaffold', xPosition: 0, yPosition: 0,
+      width: 576, height: 288, paddingLength: 16, isEventCapture: 1,
+      content: 'HOUSE GAMES\n\nScaffold only. No games yet.\n\n[2x] exit',
+    })],
+  }))
+  if (result !== 0) throw new Error(`G2 startup failed (${result})`)
+  console.log('[house-games:ready] scaffold')
+  let exiting = false
+  bridge.onEvenHubEvent(event => {
+    if (event.sysEvent?.eventType !== OsEventTypeList.DOUBLE_CLICK_EVENT || exiting) return
+    exiting = true
+    void bridge.shutDownPageContainer(1).finally(() => { exiting = false })
+  })
+})().catch(() => { console.error('[house-games] G2 scaffold did not start') })
